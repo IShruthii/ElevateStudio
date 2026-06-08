@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Pipeline Dashboard | ElevateStudio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">ElevateStudio.</a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">Dashboard Overview</a>
+                <a href="#" class="nav-item">New Inquiries</a>
+                <a href="#" class="nav-item">Active Projects</a>
+                <a href="#" class="nav-item">Revenue & Payments</a>
+                <a href="#" class="nav-item">Client Reviews</a>
+                <a href="#" class="nav-item">Team Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <h1 class="page-title">Client Pipeline Dashboard</h1>
+                <div class="search-filter">
+                    <input type="text" class="search-input" placeholder="Search clients, leads...">
+                    <select class="filter-select">
+                        <option value="all">All Statuses</option>
+                        <option value="new">New Leads</option>
+                        <option value="progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Leads</h4>
+                    <div class="value counter" data-target="142">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>New Inquiries</h4>
+                    <div class="value counter" data-target="18">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Active Projects</h4>
+                    <div class="value counter" data-target="12">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Completed Projects</h4>
+                    <div class="value counter" data-target="86">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Pending Payments</h4>
+                    <div class="value">$<span class="counter" data-target="24500">0</span></div>
+                </div>
+            </div>
+
+            <!-- Grid 2 Col: Revenue & Deadlines -->
+            <div class="grid-2col">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Revenue Overview</h2>
+                    </div>
+                    <canvas id="revenueChart" height="250"></canvas>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Upcoming Deadlines</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Due Date</th>
+                                    <th>Priority</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr onclick="openPanel('Lumina Architecture', 'Architecture Firm', 'June 15, 2026', 'High')">
+                                    <td>Lumina Architecture</td>
+                                    <td>Jun 15</td>
+                                    <td><span class="badge badge-high">High</span></td>
+                                </tr>
+                                <tr onclick="openPanel('Zenith Spa', 'Beauty & Wellness', 'June 22, 2026', 'Medium')">
+                                    <td>Zenith Spa</td>
+                                    <td>Jun 22</td>
+                                    <td><span class="badge badge-progress">Medium</span></td>
+                                </tr>
+                                <tr onclick="openPanel('Horizon Legal', 'Law Firm', 'July 05, 2026', 'Low')">
+                                    <td>Horizon Legal</td>
+                                    <td>Jul 05</td>
+                                    <td><span class="badge badge-new">Low</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inquiries Table -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">New Business Inquiries</h2>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Business Name</th>
+                                <th>Contact Person</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inquiriesTableBody">
+                            <tr onclick="openPanel('Crave Burgers', 'Restaurant', 'Pending', 'New Lead')">
+                                <td>Crave Burgers</td>
+                                <td>Tom Harris</td>
+                                <td>tom@craveburgers.com</td>
+                                <td>Restaurant</td>
+                                <td>Today</td>
+                                <td><span class="badge badge-new">New Lead</span></td>
+                            </tr>
+                            <tr onclick="openPanel('Elite Auto', 'Automotive', 'Pending', 'Contacted')">
+                                <td>Elite Auto Services</td>
+                                <td>Sarah Jenkins</td>
+                                <td>sarah@eliteauto.net</td>
+                                <td>Automotive</td>
+                                <td>Yesterday</td>
+                                <td><span class="badge badge-progress">Contacted</span></td>
+                            </tr>
+                            <tr onclick="openPanel('Urban Loft', 'Real Estate', 'Pending', 'Proposal Sent')">
+                                <td>Urban Loft Real Estate</td>
+                                <td>Mike Ross</td>
+                                <td>mike@urbanloft.com</td>
+                                <td>Real Estate</td>
+                                <td>Jun 05</td>
+                                <td><span class="badge badge-gold">Proposal Sent</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Grid 2 Col: Active Projects & Team -->
+            <div class="grid-2col">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Project Tracking</h2>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4 style="font-family:var(--font-body); font-weight:600;">Aurum Cafe</h4>
+                            <span class="badge badge-progress">In Progress</span>
+                        </div>
+                        <p class="review-text" style="font-style: normal; margin-bottom: 8px;">Cafe & Restaurant Website | Assigned: Vighneshwar Kuru</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" data-progress="75"></div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:0.8rem; color:var(--color-text-muted);">
+                            <span>Progress: 75%</span>
+                            <span>Deadline: Jun 20</span>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4 style="font-family:var(--font-body); font-weight:600;">Peak Fitness</h4>
+                            <span class="badge badge-progress">In Progress</span>
+                        </div>
+                        <p class="review-text" style="font-style: normal; margin-bottom: 8px;">Gym Website | Assigned: Shruthi Inti</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" data-progress="40"></div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:0.8rem; color:var(--color-text-muted);">
+                            <span>Progress: 40%</span>
+                            <span>Deadline: Jul 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Team Assignment</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Role</th>
+                                    <th>Active</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rishika K.</td>
+                                    <td>Web Designer</td>
+                                    <td>4 Projects</td>
+                                </tr>
+                                <tr>
+                                    <td>Shruthi I.</td>
+                                    <td>UI/UX Designer</td>
+                                    <td>5 Projects</td>
+                                </tr>
+                                <tr>
+                                    <td>Vighneshwar K.</td>
+                                    <td>Full-Stack Dev</td>
+                                    <td>3 Projects</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Reviews Section -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Client Reviews & Feedback</h2>
+                </div>
+                <div class="card-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4 style="font-family:var(--font-body); font-weight:600;">Modern Business Inc.</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        <p class="review-text">"ElevateStudio completely transformed our online presence. The conversion rates have doubled since launch."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4 style="font-family:var(--font-body); font-weight:600;">Saanvi Furniture</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        <p class="review-text">"Incredible premium design. Our customers love the new catalog interface."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4 style="font-family:var(--font-body); font-weight:600;">Aarogya Dental Clinic</h4>
+                            <div class="stars">★★★★☆</div>
+                        </div>
+                        <p class="review-text">"Very professional team. The website looks amazing and the online booking system works flawlessly."</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Slide-out Panel -->
+    <div class="side-panel" id="clientPanel">
+        <button class="panel-close" onclick="closePanel()">×</button>
+        <h3 id="panelTitle">Client Name</h3>
+        
+        <div class="detail-group">
+            <label>Industry / Type</label>
+            <p id="panelIndustry">N/A</p>
+        </div>
+        <div class="detail-group">
+            <label>Requirements</label>
+            <p>Full custom premium website design, mobile optimization, and SEO setup.</p>
+        </div>
+        <div class="detail-group">
+            <label>Meeting History</label>
+            <p>Discovery call completed on June 1st. Proposal sent on June 3rd.</p>
+        </div>
+        <div class="detail-group">
+            <label>Status</label>
+            <p><span class="badge badge-gold" id="panelStatus">Pending</span></p>
+        </div>
+        <div class="detail-group">
+            <label>Expected Delivery</label>
+            <p id="panelDeadline">TBD</p>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <button class="btn primary-btn" style="width:100%; margin-bottom:1rem;">Send Message</button>
+            <button class="btn secondary-btn" style="width:100%; color:var(--color-black); background:var(--color-white);">Schedule Call</button>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
